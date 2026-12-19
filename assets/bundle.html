@@ -1,0 +1,58 @@
+<!doctype html>
+<html background="#000" class="game">
+
+<head>
+	<meta name="viewport" id="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="format-detection" content="email=no" />
+	<meta name="format-detection" content="address=no"/>
+
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<link rel="shortcut icon" href="./img/favicon.png">
+	<title>MegaAethric</title>
+
+	<script>
+		window.REALM = 'avalon';
+		window.APP_VERSION = '4.0.11';
+		window.CONTENT_VERSION = '4.0.11';
+		window.STATIC_URL = './';
+		window.SERVER_URI = 'https://prod.aethric.com';
+		window.CHAT_URI = 'wss://chat.orna.gg/ws/';
+		window.DEBUG = false;
+		window.SANDBOX = false;
+
+		if (navigator.userAgent && navigator.userAgent.includes('Android 12') && (
+			navigator.userAgent.includes('SM-') || navigator.userAgent.includes(' vivo ')
+		)) {
+			document.getElementById('viewport').setAttribute('content', 'initial-scale=1, user-scalable=no, width=' + screen.width);
+		}
+	</script>
+
+	<link rel="stylesheet" href="./vendor-Dcr5yjxE.css" />
+	<link rel="stylesheet" href="./itemids-D2lcEJLo.css" />
+	<link rel="stylesheet" href="./touch-manager-UdHo9GzG.css" />
+	<link rel="stylesheet" href="./common-CWc6FF1c.css" />
+	<link rel="stylesheet" href="./fonts-CsxDFL1Z.css" />
+	<script type="module" crossorigin="" src="./common-BNp8PKS7.js"></script>
+	<link href="./vendor-B_J1Wjn2.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+	<link href="./itemids-BSym0T5E.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+	<link href="./touch-manager-CPhBd-t0.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+	<link href="./entry-point-DbTaZnza.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+
+	<link rel="stylesheet" href="./avalon-D84RvgSu.css" />
+	<script type="module" crossorigin="" src="./avalon-C4zSlzPr.js"></script>
+</head>
+
+<body class="game">
+	<div id="app">
+		<div style="background: black; height: 200vh; margin: -8px" id="goneWithVue">
+			<div style="display: flex; flex-direction: column; color: white; font-size: 80%; font-family: Merriweather, Inter, Arial, Helvetica, sans-serif; position:fixed; top: 50%; left:50%; transform: translate(-50%, -50%)">
+				<img style="width: 192px; height: 192px" src="./img/northern_forge.jpg" />
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
