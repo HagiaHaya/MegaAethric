@@ -101,7 +101,7 @@ function randomIntFromInterval(min, max) {
 }
 
 window.saveProfile = function saveProfile() {
-	localStorage.setItem('megaConfig', JSON.stringify({
+	localStorage.setItem('gigaConfig', JSON.stringify({
 		alwaysTeleport: window.alwaysTeleport,
 		removeInteraction: window.removeInteraction,
 		removeAnimations: window.removeAnimations,
@@ -122,7 +122,7 @@ window.saveProfile = function saveProfile() {
 };
 
 window.loadProfile = function loadProfile() {
-	let config = localStorage.getItem('megaConfig');
+	let config = localStorage.getItem('gigaConfig');
 	if (config != null) {
 		config = JSON.parse(config)
 		window.alwaysTeleport = config.alwaysTeleport
@@ -161,7 +161,7 @@ window.randomIntFromInterval = function randomIntFromInterval(min, max) {
 	return Math.floor(Math.random() * (max - min + 1) + min)
 };
 
-//MEGA: END OF GLOBALS
+//GIGA: END OF GLOBALS
 
 import {
     aq as fa,
@@ -817,7 +817,7 @@ class As {
                 for (const [g, E] of Object.entries(c)) {
                     const Se = ((r = A.battle) == null ? void 0 : r.uuid) == (E == null ? void 0 : E.uuid);
                     if (E == null && (fe.del(g), Se)) {
-                        window.partyBattleMob = g; //MEGA: Add party battle monster to variable for quick access
+                        window.partyBattleMob = g; //GIGA: Add party battle monster to variable for quick access
                         b.emit(ot, [g, E]), _.groupVersion++;
                         continue
                     }
@@ -1231,7 +1231,7 @@ function V(t, e) {
             "Cache-Control": "no-cache"
         },
         s = R.get();
-    //MEGA: Update SID and Version
+    //GIGA: Update SID and Version
     window.currentSID = s;
     window.currentVersion = window.CONTENT_VERSION;
     return s && (a["X-ORNA-SID"] = s), a["X-ORNA-VERSION"] = window.CONTENT_VERSION, e.x = Date.now().toString(), e.lang = p.language, Ee.get(t, {
@@ -1375,7 +1375,7 @@ const Dr = (t, e, a, s) => {
         unloading: !1,
         areasExpanded: !1,
         quickhealOpen: !1,
-        quickhacksOpen: !1, //MEGA: Add quick hacks as a variable
+        quickhacksOpen: !1, //GIGA: Add quick hacks as a variable
         buildOpen: !1,
         statusOpen: !1,
         initialCharMenuTab: null,

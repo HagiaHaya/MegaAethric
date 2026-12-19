@@ -600,7 +600,7 @@ var Ac = Ti((Kc, Ie) => {
         openQuickHeal() {
             te.pushIntent("open_quickheal"), G.play("click"), R.quickhealOpen = !0
         }
-        openQuickHacks() { //MEGA: Implement function to open quick hacks menu
+        openGigaQuickHacks() { //GIGA: Implement function to open quick hacks menu
             window.activateAutoBattle = window.autoBattle;
             window.autoBattle = false;
             G.play("click"), R.quickhacksOpen = !0
@@ -991,7 +991,7 @@ var Ac = Ti((Kc, Ie) => {
         }), o("div", Po, d(e.$t("Resume Journey")), 1)], 512), [
             [zt, e.autoPathDestination && !e.town]
         ])]), o("div", {
-            id: "mega-right-bar",
+            id: "giga-right-bar",
             style: {
                 position: "fixed",
                 top: "100px",
@@ -1094,11 +1094,11 @@ var Ac = Ti((Kc, Ie) => {
         }), o("div", Wo, d(e.$t("Items")), 1)], 34), o("div", {
             class: "playerbar-item"
         }, [o("div", {
-            ref: "megaButton",
+            ref: "gigaButton",
             class: ["inner with-bg", {
                 "orna-ui-unavailable": e.autohealing
             }],
-            onClick: () => e.openQuickHacks()
+            onClick: () => e.openGigaQuickHacks()
         }, [h(v, {
             src: "img/npcs/wise_man1.png"
         })]), o("div", {
@@ -1210,11 +1210,11 @@ var Ac = Ti((Kc, Ie) => {
         }), o("div", ta, d(e.$t("Items")), 1)], 34), o("div", {
             class: "playerbar-item"
         }, [o("div", {
-            ref: "megaButton",
+            ref: "gigaButton",
             class: ["inner with-bg", {
                 "orna-ui-unavailable": e.autohealing
             }],
-            onClick: () => e.openQuickHacks()
+            onClick: () => e.openGigaQuickHacks()
         }, [h(v, {
             src: "img/npcs/wise_man1.png"
         })]), o("div", {
@@ -6487,12 +6487,12 @@ var Ac = Ti((Kc, Ie) => {
                     g.classList.add("sprite", "sprite-24", "disc-scroll-icon", "shimmer"), g.src = nn + "img/icons/discovery_quest_icon.png", (n = c.element) == null || n.appendChild(g)
                 }
                 this.populations.areaGiverChests.update(t.data.areagiver_chests), this.populations.adventurers.update(t.data.adventurers), this.populations.memories.update(t.data.memories), t.data.updates.exp && (this.user.experience += t.data.updates.exp), t.data.updates.hp && (this.user.current_hp += t.data.updates.hp), t.data.updates.mana && (this.user.current_mana += t.data.updates.mana), t.data.updates.steps && (this.stepBuffer = Be.clamp(this.stepBuffer - t.data.updates.steps, 0)), this.riftbreaks = t.data.riftbreaks, this.riftbreaks.length > 0 && this.populations.interactables.update(this.riftbreaks[0].interactables), on.value = t.data.compass;
-                //MEGA: Add chests/npcs/raids/memories to left side
+                //GIGA: Add chests/npcs/raids/memories to left side
                 ;['chests', 'npcs', 'raids', 'memories'].forEach(kind => {
                     const dataset = t.data[kind];
                     if (dataset == null) return;
                     [...document.getElementsByClassName('playerbar-top-left')[0].children].forEach(ele => {
-                        if (ele.getAttribute('mega')) ele.remove();
+                        if (ele.getAttribute('giga')) ele.remove();
                     });
                     for (const key in dataset) {
                         if (!dataset.hasOwnProperty(key)) continue;
@@ -6501,7 +6501,7 @@ var Ac = Ti((Kc, Ie) => {
                         const div = document.createElement('div');
                         div.classList.add('playerbar-activity');
                         div.setAttribute('id', key);
-                        div.setAttribute('mega', true);
+                        div.setAttribute('giga', true);
                         const img = document.createElement('img');
                         img.src = value.sprite;
                         const text = document.createElement('div');
@@ -6517,9 +6517,9 @@ var Ac = Ti((Kc, Ie) => {
                         document.getElementsByClassName('playerbar-top-left')[0].appendChild(div);
                     }
                 });
-                //MEGA: Add monsters to right side
+                //GIGA: Add monsters to right side
                 if (t.data.monsters != null && t.data.bosses != null && !window.hideMobs) {
-                    let rightBar = document.getElementById('mega-right-bar');
+                    let rightBar = document.getElementById('giga-right-bar');
                     if (rightBar != null) rightBar.replaceChildren();
                     [...Object.keys(t.data.monsters), ...Object.keys(t.data.bosses)].forEach(key => {
                         const value = t.data.monsters[key] ? t.data.monsters[key] : t.data.bosses[key];
@@ -6535,7 +6535,7 @@ var Ac = Ti((Kc, Ie) => {
                         const div = document.createElement('div');
                         div.classList.add('playerbar-activity');
                         div.setAttribute('id', key);
-                        div.setAttribute('mega', true);
+                        div.setAttribute('giga', true);
                         const img = document.createElement('img');
                         img.src = value.sprite;
                         const text = document.createElement('div');

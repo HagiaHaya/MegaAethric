@@ -5547,7 +5547,7 @@ function xW(e, t, s, i, r, l) {
         src: e.sprite
     }, null, 8, ["className", "src"])) : h("", !0), _t(e.$slots, "extras"), n("div", {
         class: "button",
-        //MEGA: Add auto buy button
+        //GIGA: Add auto buy button
         onClick: () => {
             window.purchaseList = [];
             if (window.currentShopItems && window.currentShopItems.length > 0) {
@@ -5799,7 +5799,7 @@ let zc = class extends ne {
         Ad()
     }
     startMonsterBattle() {
-        //MEGA: Remove/decrease battle animations
+        //GIGA: Remove/decrease battle animations
         zs.battleLoading = !0, this.$emit("on-battle", this.monster), setTimeout(() => {
             zs.battleLoading = !1
         }, window.removeAnimations ? 2e1 : 2e3)
@@ -5807,13 +5807,13 @@ let zc = class extends ne {
     joinMonsterBattle(t) {
         zs.battleLoading = !0, jE(t, () => {
             setTimeout(() => {
-                //MEGA: Remove/decrease battle animations
+                //GIGA: Remove/decrease battle animations
                 this.$emit("on-close")
             }, window.removeAnimations ? 50 : 500)
         }, () => {
             zs.battleLoading = !1
         }), setTimeout(() => {
-            //MEGA: Remove/decrease battle animations
+            //GIGA: Remove/decrease battle animations
             zs.battleLoading = !1
         }, window.removeAnimations ? 2e1 : 2e3)
     }
@@ -7759,7 +7759,7 @@ let Bl = class extends ne {
             v: window.APP_VERSION
         };
         at(Jn, s).then(i => {
-            //MEGA: Initialize variables when game starts session
+            //GIGA: Initialize variables when game starts session
             window.inBattle = false;
             window.allowNextTarget = true;
             window.currentUser = i.data.user;
@@ -12587,7 +12587,7 @@ let id = class extends ne {
             uuid: this.user.clan.uuid
         }).then(s => {
             s.data.success && (this.clan = s.data.result,
-                window.raidsList = s.data.result.raids, //MEGA: Feed raid list when opening clan
+                window.raidsList = s.data.result.raids, //GIGA: Feed raid list when opening clan
                 this.clan.level_up && (this.levelUp = this.clan.level), this.clan.version == 2 && this.loadQuestContributors(), this.$nextTick(() => {
                 Ve.flags && (this.openTab = Ve.flags, Ve.flags = ""), this.loading = !1
             }))
@@ -30190,7 +30190,7 @@ let dg = class extends ne {
     openQuickHeal() {
         ue.play("click"), Ve.quickhealOpen = !0
     }
-    openQuickHacks() { //MEGA: Implement function to open quick hacks menu
+    openGigaQuickHacks() { //GIGA: Implement function to open quick hacks menu
         window.activateAutoBattle = window.autoBattle;
         window.autoBattle = false;
         ue.play("click"), Ve.quickhacksOpen = !0
@@ -30302,7 +30302,7 @@ function oMe(e, t, s, i, r, l) {
         key: 0,
         src: v.icon
     }, null, 8, ["src"])) : h("", !0)], 64))), 128))])) : h("", !0)]), n("div", {
-        id: "mega-right-bar",
+        id: "giga-right-bar",
         style: {
             position: "fixed",
             top: "100px",
@@ -30364,7 +30364,7 @@ function oMe(e, t, s, i, r, l) {
         src: "img/icons/story.png"
     }), n("div", nMe, a(e.$t("Quests")), 1)]), n("div", {
         class: "playerbar-item",
-        onClick: () => e.openQuickHacks && e.openQuickHacks()
+        onClick: () => e.openGigaQuickHacks && e.openGigaQuickHacks()
     }, [c(p, {
         src: "img/npcs/wise_man1.png"
     }), n("div", {class: "playerbar-item-name"}, "Quick Hacks")]), n("div", {
@@ -36193,7 +36193,7 @@ let Za = class extends ne {
     }
     created() {
         this.battle = Object.assign({}, this.battleIn)
-        //MEGA: Feed variables when battle starts
+        //GIGA: Feed variables when battle starts
         const firstParty = Object.values(this.battle.party)[0]
         if (firstParty) {
             if (!window.inBattle) {
@@ -36204,7 +36204,7 @@ let Za = class extends ne {
             window.battleUser = firstParty
             window.battleInstanceTimestamp = Date.now()
         }
-        //MEGA: Feed enemy info when battle starts
+        //GIGA: Feed enemy info when battle starts
         const firstOpponent = Object.values(this.battle.opponents)[0]
         if (firstOpponent) window.battleEnemy = firstOpponent
         window.availableSpells = this.availableSpells
@@ -36347,7 +36347,7 @@ let Za = class extends ne {
         }
     }
     queueAttack() {
-        //MEGA: Increase attacks for battle logic
+        //GIGA: Increase attacks for battle logic
         window.attackThisBattle = (window.attackThisBattle || 0) + 1
         this.target && !this.loading && !this.draining && (this.startTurn(), vt.send(this.battle.uuid, "turn", {
             uuid: this.battle.uuid,
@@ -36360,7 +36360,7 @@ let Za = class extends ne {
         }))
     }
     queueDefend() {
-        //MEGA: Increase attacks for battle logic
+        //GIGA: Increase attacks for battle logic
         window.attackThisBattle = (window.attackThisBattle || 0) + 1
         this.target && !this.loading && !this.draining && (this.startTurn(), vt.send(this.battle.uuid, "turn", {
             uuid: this.battle.uuid,
@@ -36373,7 +36373,7 @@ let Za = class extends ne {
         }))
     }
     queueAbility() {
-        //MEGA: Increase attacks for battle logic
+        //GIGA: Increase attacks for battle logic
         window.attackThisBattle = (window.attackThisBattle || 0) + 1
         this.target && !this.loading && !this.draining && (this.startTurn(), vt.send(this.battle.uuid, "turn", {
             uuid: this.battle.uuid,
@@ -36443,7 +36443,7 @@ let Za = class extends ne {
         }, 2e3)
     }
     drainActionQueue() {
-        //MEGA: Leave battle automatically if condition is meet
+        //GIGA: Leave battle automatically if condition is meet
         if (window.inBattle && window.forceExitBattle) {
             window.forceExitBattle = false
             this.closeBattle()
@@ -36537,7 +36537,7 @@ let Za = class extends ne {
                             } else p.actor.uuid in this.battle.party && (this.battle.party[p.actor.uuid] = p.actor), p.actor.uuid in this.battle.opponents && (this.battle.opponents[p.actor.uuid] = p.actor);
                             this.battle.turn = p.turn, this.animateFalls(b, y), p.is_assist && this.exitAssist(p.actor.uuid), l(p.result)
                         },
-                        v = window.removeAnimations ? 10 : (p.actor.is_summon && !p.is_assist ? 300 : 1e3 * this.animationDurationScale); //MEGA: Remove/decrease battle animations
+                        v = window.removeAnimations ? 10 : (p.actor.is_summon && !p.is_assist ? 300 : 1e3 * this.animationDurationScale); //GIGA: Remove/decrease battle animations
                     if (setTimeout(() => m(), v), p.actions.length > 0) {
                         this.animateTurnMotion(p);
                         for (const b of p.actions) this.animateAction(p, b)
@@ -36764,7 +36764,7 @@ let Za = class extends ne {
         return (i = (s = (t = this.battle) == null ? void 0 : t.party[this.user.uuid]) == null ? void 0 : s.traits) != null && i.cat_bonus ? "cats" : ((r = this.battle) == null ? void 0 : r.battleType) == "crusade" ? "crusade" : (l = this.battle) == null ? void 0 : l.scene
     }
     get animationDurationScale() {
-        //MEGA: Remove/decrease battle animations
+        //GIGA: Remove/decrease battle animations
         if (window.removeAnimations) return .01
         var t, s, i;
         return this.replay && this.replayFast ? .5 : (i = (s = (t = this.battle) == null ? void 0 : t.party[this.user.uuid]) == null ? void 0 : s.traits) != null && i.battle_speed_bonus ? this.battle.party[this.user.uuid].traits.battle_speed_bonus : ys.battle_animations == "off" || ys.battle_animations == "fast" ? .66 : 1
@@ -36831,7 +36831,7 @@ let Za = class extends ne {
     finish(t) {
         var s;
         this.finished = !0, t.won ? (this.hasWon = !0, ue.play("win"), ue.play("buzz"), this.signals.send(Ie), (s = t.items) != null && s.some(i => i.is_stackable) && this.signals.send(ck)) : (this.hasLost = !0, ue.play("lose"), ue.play("long_buzz"), this.signals.send(Ie)), t.needs_quest_refresh && this.signals.send(Dl), this.result = t
-        //MEGA: Feed information of battle results
+        //GIGA: Feed information of battle results
         window.lastBattleResult = t
     }
     openSpells() {
@@ -36913,7 +36913,7 @@ let Za = class extends ne {
         })
     }
     closeBattle() {
-        //MEGA: Resolve things when battle is finished
+        //GIGA: Resolve things when battle is finished
         window.inBattle = false
         window.autoAttack = false
         if (window.autoWalk == 3) { window.refreshLastWalk = true }
@@ -36924,14 +36924,14 @@ let Za = class extends ne {
             window.lastBattleResult = null
             window.expBar = document.getElementById("expbar")
             if (window.expBar == null) {
-                var megaDiv = document.createElement("div")
-                megaDiv.classList.add("area-name")
-                megaDiv.setAttribute("mega", true)
-                megaDiv.setAttribute("id", "expbar")
+                var gigaDiv = document.createElement("div")
+                gigaDiv.classList.add("area-name")
+                gigaDiv.setAttribute("giga", true)
+                gigaDiv.setAttribute("id", "expbar")
                 var locOverlay = document.getElementsByClassName("location-overlay")
                 if (locOverlay != null && locOverlay.length > 0) {
-                    locOverlay[0].appendChild(megaDiv)
-                    window.expBar = megaDiv
+                    locOverlay[0].appendChild(gigaDiv)
+                    window.expBar = gigaDiv
                 }
             }
         }
@@ -38437,7 +38437,7 @@ function _Ve(e, t, s, i, r, l) {
         _: 1
     })) : h("", !0)]),    e.battle ? (o(), d("div", PGe, [c(b, {
         class: "orna-arena-command-menu-flee",
-        disabled: !(window.alwaysAllowFlee || e.battle.fleeEnabled), //MEGA: Enable allowing flee every battle
+        disabled: !(window.alwaysAllowFlee || e.battle.fleeEnabled), //GIGA: Enable allowing flee every battle
         onOnClick: e.confirmFleeIntent
     }, {
         default: f(() => [n("img", {
@@ -41561,7 +41561,7 @@ let JKe = 0,
         onAutoHealIntent(t) {
             this.handlesIntents() && this.autoHeal(t)
         }
-        sendToast(message) { //MEGA: Add function to enable sending toasts in quick hacks
+        sendToast(message) { //GIGA: Add function to enable sending toasts in quick hacks
             this.showMessage(message)
         }
         autoHeal(t) {
@@ -54735,8 +54735,8 @@ function skt(e, t, s, i, r, l) {
         R = k("counter"),
         L = k("orna-dialog"),
         P = k("card");
-    window.currentShopItems = []; //MEGA: Clean shop itens
-    return o(), d("div", null, [e.inventory.length == 0 ? (o(), d("div", v0t, a(e.$t("Sold out. Please come again.")), 1)) : h("", !0), (o(!0), d(T, null, U(e.inventory, (Y, Z) => (window.currentShopItems.push(Y), /*MEGA: Add itens to shop list*/ o(), d("div", {
+    window.currentShopItems = []; //GIGA: Clean shop itens
+    return o(), d("div", null, [e.inventory.length == 0 ? (o(), d("div", v0t, a(e.$t("Sold out. Please come again.")), 1)) : h("", !0), (o(!0), d(T, null, U(e.inventory, (Y, Z) => (window.currentShopItems.push(Y), /*GIGA: Add itens to shop list*/ o(), d("div", {
         class: M(["shop-inventory-item", {
             "shop-inventory-item-event": Y.is_event,
             "orna-ui-unavailable": Y.unavailable || Y.tier > e.user.tier || Y.quantity != null && Y.quantity == 0
@@ -61693,25 +61693,25 @@ let Pg = class extends ne {
                 }
                 if (u.type == "pickup") {
                     if (u.complete) continue;
-                    //MEGA: Add tower chests to the left
+                    //GIGA: Add tower chests to the left
                     [...document.getElementsByClassName("playerbar-top-left")[0].children].forEach(ele => {
-                        if (ele.getAttribute("mega")) ele.remove();
+                        if (ele.getAttribute("giga")) ele.remove();
                     });
                     if (document.getElementById(u.uuid) == null) {
-                        const megaDiv = document.createElement("div");
-                        megaDiv.classList.add("playerbar-activity");
-                        megaDiv.setAttribute("id", u.uuid);
-                        megaDiv.setAttribute("mega", true);
-                        const megaImg = document.createElement("img");
-                        megaImg.src = "img/towers/chest.png";
-                        const megaText = document.createElement("div");
-                        megaText.innerHTML = "Tower Chest";
-                        megaText.style.fontWeight = "bold";
-                        megaText.style.color = "aqua";
-                        megaText.classList.add("playerbar-activity-name");
-                        megaDiv.appendChild(megaImg);
-                        megaDiv.appendChild(megaText);
-                        document.getElementsByClassName("playerbar-top-left")[0].appendChild(megaDiv);
+                        const gigaDiv = document.createElement("div");
+                        gigaDiv.classList.add("playerbar-activity");
+                        gigaDiv.setAttribute("id", u.uuid);
+                        gigaDiv.setAttribute("giga", true);
+                        const gigaImg = document.createElement("img");
+                        gigaImg.src = "img/towers/chest.png";
+                        const gigaText = document.createElement("div");
+                        gigaText.innerHTML = "Tower Chest";
+                        gigaText.style.fontWeight = "bold";
+                        gigaText.style.color = "aqua";
+                        gigaText.classList.add("playerbar-activity-name");
+                        gigaDiv.appendChild(gigaImg);
+                        gigaDiv.appendChild(gigaText);
+                        document.getElementsByClassName("playerbar-top-left")[0].appendChild(gigaDiv);
                     }
                     const p = this.$t("Chest");
                     this.scene.createPOI({
@@ -63850,7 +63850,7 @@ let Ag = class extends ne {
                 }), this.scene.setCollision(), this.scene.togglePOIs(this.scene.player.position))
             } else {
                 this.confirmDefeated = !0;
-                this.scene.togglePOIs(1); //MEGA: Force activate check on UI
+                this.scene.togglePOIs(1); //GIGA: Force activate check on UI
             }
             this.horde = null, this.monster = null
         })
@@ -73874,7 +73874,7 @@ let ib = class extends ne {
     }
     startInteraction(t) {
         this.interactionKey = t.interaction_key, this.interaction = t.interaction, this.solution = [], this.interacting = !0, ue.play("long_buzz"), ue.play("heartbeat");
-        //MEGA: Remove player requirement on fishing
+        //GIGA: Remove player requirement on fishing
         if (!window.removeFishing) {
             let s = {
                 type: "SpawnFish"
@@ -74026,7 +74026,7 @@ let rb = class extends ne {
                 s.x -= 5
             }), this.pipes.length && this.pipes[0].x < -40 && (this.pipes.shift(), this.score += 1, this.score % 50 == 0 && Math.random() < .2 && (this.showMessage("+1 " + this.$i18n.t("Turul"), 500), this.lives += 1));
             let t = this.assets.turul1.width / 2;
-            this.turul.frame += this.frame % 60 == 0 ? 1 : 0, this.turul.y += this.turul.speed, this.setRotation(), this.turul.speed += V9, this.turul.y + t > this.screen.height - this.assets.ground.height && (this.reason = 1, this.state = f0), /*MEGA: Remove bird mini-game collision*/ (!window.removeTurul && this.checkCollision()) && (this.reason = 2, this.state = f0), this.draw(), this.frame += 1
+            this.turul.frame += this.frame % 60 == 0 ? 1 : 0, this.turul.y += this.turul.speed, this.setRotation(), this.turul.speed += V9, this.turul.y + t > this.screen.height - this.assets.ground.height && (this.reason = 1, this.state = f0), /*GIGA: Remove bird mini-game collision*/ (!window.removeTurul && this.checkCollision()) && (this.reason = 2, this.state = f0), this.draw(), this.frame += 1
         } else if (this.state == f0) {
             let t = this.screen.height - this.assets.ground.height,
                 s = this.assets.turul1.width / 2;

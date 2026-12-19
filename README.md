@@ -1,4 +1,4 @@
-# MegaAethric - Updated for v4.0.11
+# GigaAethric - Updated for v4.0.11
 
 A custom Hero of Aethric client with mods/automation features that allow you to play on both PC and Android.
 
@@ -8,7 +8,7 @@ Updated from the original [MegaAethric](https://github.com/TheMegafuji/MegaAethr
 
 ## What Changed
 
-The game migrated from a **single monolithic webpack bundle** (Vue 2) to a **multi-file Vite build** (Vue 3). All 48 MEGA modification points have been ported to the new codebase:
+The game migrated from a **single monolithic webpack bundle** (Vue 2) to a **multi-file Vite build** (Vue 3). All 48 GIGA modification points have been ported to the new codebase:
 
 | File | Purpose | Mods |
 |------|---------|------|
@@ -83,7 +83,7 @@ Keystore alias: `mega`, password: `aethric`
 ## Technical Notes
 
 - The JS files are **beautified** (formatted) versions of the game's minified Vite output
-- All MEGA modifications are marked with `//MEGA:` comments
+- All GIGA modifications are marked with `//GIGA:` comments
 - Global variables and helper functions are in the top of `itemids-BSym0T5E.js`
 - The Quick Hacks UI menu is a placeholder — the full 400-line render block from the old version needs manual porting to Vue 3's compiled render format
 - The failsafe crash resolve (old Vue 2 patch guard) is likely unnecessary under Vue 3

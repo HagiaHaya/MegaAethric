@@ -4940,7 +4940,7 @@ class l4 {
     }
     setActive(e) {
         this.active = e
-        //MEGA: Always make active
+        //GIGA: Always make active
         window.citiesRangeAndSpeed ? this.element.classList.add("active") : this.active ? this.element.classList.add("active") : this.element.classList.remove("active")
     }
     setPosition() {
@@ -5362,7 +5362,7 @@ class F1 {
             console.warn("no destination set for walk");
             return
         }
-        //MEGA: Fast movement inside cities
+        //GIGA: Fast movement inside cities
         let o = (P1() - e.startTime) / (window.citiesRangeAndSpeed ? 20 : e.speed);
         o = o > 1 ? 1 : o;
         const {
@@ -5474,7 +5474,7 @@ class m4 {
         this.config != e && (this.config = e, this.setSprite())
     }
     setActive(e) {
-        //MEGA: Make everything active always
+        //GIGA: Make everything active always
         this.active = e
         window.citiesRangeAndSpeed ? this.element.classList.add("active") : (this.active ? this.element.classList.add("active") : this.element.classList.remove("active"))
     }
@@ -333970,7 +333970,7 @@ class u5 {
     togglePOIs(e) {
         for (const t of Object.values(this.pois)) {
             t.removePrimaryActionMark()
-            //MEGA: Bigger range inside cities
+            //GIGA: Bigger range inside cities
             t.fixed || t.setActive(j(e, t.position) < (window.citiesRangeAndSpeed ? 100 : t.extraInteractionRange + this.interactionRange))
         }
         if (this.supportsActions) {
